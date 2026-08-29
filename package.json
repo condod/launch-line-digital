@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "lint": "eslint . --max-warnings=0",
-    "qa:browser": "node scripts/qa.mjs"
+    "qa:browser": "node scripts/qa.mjs",
+    "deploy": "npm run build && gh-pages -d dist"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -24,6 +25,7 @@
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-react-refresh": "^0.4.16",
     "globals": "^15.14.0",
+    "gh-pages": "^6.3.0",
     "playwright-core": "^1.62.1",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.46.4",

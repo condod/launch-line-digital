@@ -19,7 +19,13 @@ npm.cmd run preview
 
 ## Deployment
 
-Pushes to `main` deploy through GitHub Pages. The Vite base path is `/launch-line-digital/` and the expected public URL is `https://condod.github.io/launch-line-digital/`.
+The Vite base path is `/launch-line-digital/`. Publish the production build to the `gh-pages` branch with:
+
+```powershell
+npm.cmd run deploy
+```
+
+The expected public URL is `https://condod.github.io/launch-line-digital/`.
 
 ## Contact form
 
