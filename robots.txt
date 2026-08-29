@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://condod.github.io/launch-line-digital/sitemap.xml
