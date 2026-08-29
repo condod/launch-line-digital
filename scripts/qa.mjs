@@ -64,6 +64,12 @@ for (const viewport of viewports) {
   if (!(await page.locator('.offer-catalog tbody tr').count() === 10)) failures.push(`${viewport.name}: offer catalog is incomplete`);
 
   if (viewport.name === 'desktop') {
+    await page.getByRole('button', { name: 'Good calls are being missed' }).click();
+    if (!(await page.locator('.fit-result h3').textContent())?.includes('Missed-Call Text-Back')) failures.push('desktop: fit check did not update its recommendation');
+    await page.getByRole('button', { name: 'Use this recommendation' }).click();
+    await page.waitForFunction(() => document.querySelector('select[name="interest"]')?.value === 'Missed-Call Text-Back Setup');
+    if ((await page.getByLabel('What should we improve first?').inputValue()) !== 'Missed-Call Text-Back Setup') failures.push('desktop: recommendation did not reach the inquiry form');
+
     await page.getByLabel('Name', { exact: true }).fill('QA Test');
     await page.getByLabel('Business', { exact: true }).fill('QA Business');
     await page.getByLabel('Phone or email', { exact: true }).fill('qa@example.com');

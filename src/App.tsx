@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { offers } from './data';
+import type { Offer } from './data';
 
 const baseUrl = import.meta.env.BASE_URL;
 const phoneDisplay = '(941) 780-3258';
@@ -103,6 +104,15 @@ const faqs = [
     question: 'Will the automation run without us watching it every day?',
     answer: 'That is the goal, but no business system is maintenance-free. We build tested triggers, failure alerts, documentation, and a named human handoff so the system remains dependable.'
   }
+];
+
+const fitSignals = [
+  { label: 'The website is missing or weak', offerName: 'Website Foundation Package', icon: Globe2 },
+  { label: 'Good calls are being missed', offerName: 'Missed-Call Text-Back Setup', icon: PhoneForwarded },
+  { label: 'Scheduling takes too much time', offerName: 'Booking & Reminder Setup', icon: CalendarCheck },
+  { label: 'Open quotes are going cold', offerName: 'Quote Follow-Up Autopilot', icon: MessageSquareText },
+  { label: 'Handoffs depend on memory', offerName: 'Workflow Automation Package', icon: Workflow },
+  { label: 'The entire lead path is disconnected', offerName: 'Speed-to-Lead Growth System', icon: Sparkles }
 ];
 
 function scrollToSection(id: string) {
@@ -197,6 +207,51 @@ function Capabilities() {
             <strong>{price}</strong>
           </article>
         ))}
+      </div>
+    </section>
+  );
+}
+
+function FitCheck({ onChoose }: { onChoose: (offer: Offer) => void }) {
+  const [activeOfferName, setActiveOfferName] = useState(fitSignals[0].offerName);
+  const activeOffer = offers.find((offer) => offer.name === activeOfferName) ?? offers[7];
+
+  return (
+    <section className="fit-section" id="fit-check" aria-labelledby="fit-title">
+      <div className="fit-heading">
+        <p className="eyebrow">Find the first move</p>
+        <h2 id="fit-title">Where does the customer journey break?</h2>
+        <p>Choose the most expensive friction. The recommendation stays focused on one launchable system, not a bundled retainer.</p>
+      </div>
+      <div className="fit-tool">
+        <div className="fit-options" aria-label="Choose a business bottleneck">
+          {fitSignals.map(({ label, offerName, icon: Icon }) => (
+            <button
+              className={activeOfferName === offerName ? 'fit-option is-active' : 'fit-option'}
+              type="button"
+              aria-pressed={activeOfferName === offerName}
+              key={offerName}
+              onClick={() => setActiveOfferName(offerName)}
+            >
+              <Icon size={20} aria-hidden="true" />
+              <span>{label}</span>
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <output className="fit-result" aria-live="polite">
+          <p className="eyebrow">Recommended starting point</p>
+          <h3>{activeOffer.name}</h3>
+          <p className="fit-outcome">{activeOffer.outcome}</p>
+          <dl>
+            <div><dt>Setup</dt><dd>${activeOffer.price.toLocaleString()} one time</dd></div>
+            <div><dt>Typical launch</dt><dd>{activeOffer.timeline}</dd></div>
+            <div><dt>Optional care</dt><dd>{activeOffer.care ? `$${activeOffer.care}/month` : 'None required'}</dd></div>
+          </dl>
+          <button className="button button-dark" type="button" onClick={() => onChoose(activeOffer)}>
+            Use this recommendation <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </output>
       </div>
     </section>
   );
@@ -354,8 +409,13 @@ function Faq() {
   );
 }
 
-function ProjectInquiry() {
+function ProjectInquiry({ recommendation }: { recommendation: Offer | null }) {
   const [status, setStatus] = useState('');
+  const [interest, setInterest] = useState('Website and lead response');
+
+  useEffect(() => {
+    if (recommendation) setInterest(recommendation.name);
+  }, [recommendation]);
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -389,13 +449,20 @@ function ProjectInquiry() {
         <p className="contact-location">Sarasota / Fruitville / Lakewood Ranch / Bradenton<br />Serving businesses throughout Florida and remotely.</p>
       </div>
       <form className="inquiry-form" onSubmit={submit}>
+        {recommendation && (
+          <div className="inquiry-recommendation">
+            <Check size={18} aria-hidden="true" />
+            <span><small>Selected starting point</small><strong>{recommendation.name} / ${recommendation.price.toLocaleString()}</strong></span>
+          </div>
+        )}
         <div className="field-row">
           <label>Name<input name="name" autoComplete="name" required /></label>
           <label>Business<input name="business" autoComplete="organization" required /></label>
         </div>
         <label>Phone or email<input name="contact" autoComplete="email" required /></label>
         <label>What should we improve first?
-          <select name="interest" defaultValue="Website and lead response">
+          <select name="interest" value={interest} onChange={(event) => setInterest(event.target.value)}>
+            {recommendation && <option>{recommendation.name}</option>}
             <option>Website and lead response</option>
             <option>Missed calls and follow-up</option>
             <option>Booking and reminders</option>
@@ -436,18 +503,26 @@ function Footer() {
 }
 
 export default function App() {
+  const [recommendation, setRecommendation] = useState<Offer | null>(null);
+
+  const chooseRecommendation = (offer: Offer) => {
+    setRecommendation(offer);
+    window.setTimeout(() => scrollToSection('contact'), 0);
+  };
+
   return (
     <>
       <SiteHeader />
       <main id="main">
         <Hero />
         <Capabilities />
+        <FitCheck onChoose={chooseRecommendation} />
         <SystemSection />
         <ProductProof />
         <Pricing />
         <Process />
         <Faq />
-        <ProjectInquiry />
+        <ProjectInquiry recommendation={recommendation} />
       </main>
       <Footer />
     </>

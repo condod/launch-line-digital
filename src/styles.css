@@ -76,6 +76,10 @@ h3 {
   letter-spacing: 0;
 }
 
+main section[id] {
+  scroll-margin-top: 76px;
+}
+
 h2 {
   margin-bottom: 24px;
   font-family: var(--serif);
@@ -429,6 +433,139 @@ textarea:focus-visible {
 
 .capability-row > strong {
   text-align: right;
+}
+
+.fit-section {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.72fr) minmax(0, 1.28fr);
+  gap: 80px;
+  padding: 110px max(24px, calc((100% - 1420px) / 2));
+  background: #f5f0ea;
+}
+
+.fit-heading {
+  align-self: start;
+  position: sticky;
+  top: 116px;
+}
+
+.fit-heading h2 {
+  max-width: 600px;
+}
+
+.fit-heading > p:last-child {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.fit-tool {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(320px, 1.2fr);
+  min-width: 0;
+  border: 1px solid #d4cac0;
+  border-radius: 6px;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.fit-options {
+  border-right: 1px solid #d4cac0;
+}
+
+.fit-option {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 18px;
+  border: 0;
+  border-bottom: 1px solid #e3dad2;
+  background: #fbfaf8;
+  color: #314054;
+  text-align: left;
+}
+
+.fit-option:last-child {
+  border-bottom: 0;
+}
+
+.fit-option:hover {
+  background: #eef2f5;
+}
+
+.fit-option.is-active {
+  background: var(--ink);
+  color: white;
+}
+
+.fit-option > svg:first-child {
+  color: var(--blue);
+}
+
+.fit-option.is-active > svg:first-child,
+.fit-option.is-active > svg:last-child {
+  color: var(--cyan);
+}
+
+.fit-option span {
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.fit-result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 42px;
+}
+
+.fit-result h3 {
+  max-width: 540px;
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.fit-outcome {
+  max-width: 580px;
+  color: var(--muted);
+}
+
+.fit-result dl {
+  display: grid;
+  gap: 0;
+  margin: 18px 0 30px;
+  border-top: 1px solid var(--line);
+}
+
+.fit-result dl > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fit-result dt {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.fit-result dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.fit-result .button {
+  align-self: flex-start;
 }
 
 .system-copy {
@@ -899,6 +1036,33 @@ td span {
   background: white;
 }
 
+.inquiry-recommendation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border-left: 3px solid var(--blue);
+  background: #edf3ff;
+  color: var(--ink);
+}
+
+.inquiry-recommendation > svg {
+  flex: 0 0 auto;
+  color: var(--blue);
+}
+
+.inquiry-recommendation span {
+  display: grid;
+  gap: 3px;
+}
+
+.inquiry-recommendation small {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
 .field-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1025,6 +1189,15 @@ footer > div:not(.footer-brand) button {
 
   .product-proof {
     grid-template-columns: minmax(320px, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .fit-section {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .fit-heading {
+    position: static;
   }
 
   .proof-copy {
@@ -1183,6 +1356,10 @@ footer > div:not(.footer-brand) button {
 }
 
 @media (max-width: 620px) {
+  main section[id] {
+    scroll-margin-top: 68px;
+  }
+
   .site-header {
     height: 68px;
   }
@@ -1245,6 +1422,41 @@ footer > div:not(.footer-brand) button {
 
   .section {
     padding: 76px 18px;
+  }
+
+  .fit-section {
+    padding: 76px 18px;
+  }
+
+  .fit-tool {
+    grid-template-columns: 1fr;
+  }
+
+  .fit-options {
+    border-right: 0;
+    border-bottom: 1px solid #d4cac0;
+  }
+
+  .fit-option {
+    min-height: 64px;
+    padding: 10px 14px;
+  }
+
+  .fit-result {
+    padding: 30px 18px;
+  }
+
+  .fit-result h3 {
+    font-size: 32px;
+  }
+
+  .fit-result dl > div {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .fit-result .button {
+    width: 100%;
   }
 
   .section-heading {
